@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { createWallet, loadWallet, getPublicKeys } from '../src/wallet/index.js';
+import { createWallet, loadWallet, getPublicKeys } from '../src/wallet/index.ts';
+
 
 describe('wallet', () => {
   let tempDir: string;
