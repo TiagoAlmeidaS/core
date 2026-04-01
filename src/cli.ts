@@ -244,6 +244,48 @@ async function cmdStatus(): Promise<void> {
   console.log(`Provider:     [${providerStatus}]`);
 }
 
+import { getBalance, getLeaderboard, grantPoints } from './rbob/ledger.js';
+
+async function rbobBalance(contributor: string): Promise<void> {
+    const balance = getBalance(contributor);
+    console.log(`Total points for ${contributor}: ${balance.totalPoints || 0}`);
+}
+
+async function rbobLeaderboard(): Promise<void> {
+    const leaderboard = getLeaderboard();
+    console.log('Top 20 Contributors:');
+    leaderboard.forEach((entry: { contributor: string; totalPoints: number }, index: number) => {
+        console.log(`${index + 1}. ${entry.contributor}: ${entry.totalPoints} points`);
+    });
+}
+
+async function rbobGrant(contributor: string, points: number, reason: string): Promise<void> {
+    const multiplier = 1; // Placeholder multiplier; implement accordingly
+    grantPoints(contributor, null, points, multiplier, reason);
+    console.log(`Granted ${points} points to ${contributor} for: ${reason}`);
+}
+
+async function main(): Promise<void> {
+
+async function rbobBalance(contributor): Promise<void> {
+    const balance = getBalance(contributor);
+    console.log(`Total points for ${contributor}: ${balance.totalPoints || 0}`);
+}
+
+async function rbobLeaderboard(): Promise<void> {
+    const leaderboard = getLeaderboard();
+    console.log('Top 20 Contributors:');
+    leaderboard.forEach((entry, index) => {
+        console.log(`${index + 1}. ${entry.contributor}: ${entry.totalPoints} points`);
+    });
+}
+
+async function rbobGrant(contributor, points, reason): Promise<void> {
+    const multiplier = 1; // Placeholder multiplier; implement accordingly
+    grantPoints(contributor, null, points, multiplier, reason);
+    console.log(`Granted ${points} points to ${contributor} for: ${reason}`);
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const cmd = args[0];
